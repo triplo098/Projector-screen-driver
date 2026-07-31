@@ -1,0 +1,13 @@
+/ {
+
+    aliases {
+		ir-receiver = &input_vs1838b;
+	};
+
+
+    input_vs1838b: ir-receiver {
+        compatible = "vishay,vs1838b";
+        status = "okay";
+        data-gpios = <&gpioa 4 0>;
+    };
+};

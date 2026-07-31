@@ -1,0 +1,5 @@
+west:
+  command: /home/piotr/zephyrproject/.venv/bin/west build -p always -f -b nucleo_l432kc
+    . -DTC_OVERLAY_FILE=boards/nucleo_l432kc.overlay
+  topdir: /home/piotr/zephyrproject
+  version: 1.3.0

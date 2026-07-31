@@ -1,0 +1,61 @@
+cmake:
+  application:
+    configuration-dir: '/home/piotr/zephyrproject/projector_screen_driver'
+    source-dir: '/home/piotr/zephyrproject/projector_screen_driver'
+  board:
+    name: 'nucleo_l432kc'
+    path:
+     - '/home/piotr/zephyrproject/zephyr/boards/st/nucleo_l432kc'
+    qualifiers: 'stm32l432xx'
+    revision: ''
+  devicetree:
+    bindings-dirs:
+     - '/home/piotr/zephyrproject/zephyr/dts/bindings'
+    files:
+     - '/home/piotr/zephyrproject/zephyr/boards/st/nucleo_l432kc/nucleo_l432kc.dts'
+     - '/home/piotr/zephyrproject/projector_screen_driver/boards/nucleo_l432kc.overlay'
+    include-dirs:
+     - '/home/piotr/zephyrproject/modules/hal/ambiq/dts'
+     - '/home/piotr/zephyrproject/modules/hal/atmel/include'
+     - '/home/piotr/zephyrproject/modules/hal/bouffalolab/include'
+     - '/home/piotr/zephyrproject/modules/hal/bouffalolab/include/zephyr'
+     - '/home/piotr/zephyrproject/modules/hal/gigadevice/include'
+     - '/home/piotr/zephyrproject/modules/hal/microchip/include'
+     - '/home/piotr/zephyrproject/modules/hal/microchip/dts'
+     - '/home/piotr/zephyrproject/modules/hal/nuvoton/dts'
+     - '/home/piotr/zephyrproject/modules/hal/nxp/dts'
+     - '/home/piotr/zephyrproject/modules/hal/stm32/dts'
+     - '/home/piotr/zephyrproject/modules/hal/ti/dts'
+     - '/home/piotr/zephyrproject/zephyr/include'
+     - '/home/piotr/zephyrproject/zephyr/include/zephyr'
+     - '/home/piotr/zephyrproject/zephyr/dts/common'
+     - '/home/piotr/zephyrproject/zephyr/dts/vendor'
+     - '/home/piotr/zephyrproject/zephyr/dts/rx'
+     - '/home/piotr/zephyrproject/zephyr/dts/x86'
+     - '/home/piotr/zephyrproject/zephyr/dts/xtensa'
+     - '/home/piotr/zephyrproject/zephyr/dts/sparc'
+     - '/home/piotr/zephyrproject/zephyr/dts/riscv'
+     - '/home/piotr/zephyrproject/zephyr/dts/posix'
+     - '/home/piotr/zephyrproject/zephyr/dts/arm64'
+     - '/home/piotr/zephyrproject/zephyr/dts/arm'
+     - '/home/piotr/zephyrproject/zephyr/dts/arc'
+     - '/home/piotr/zephyrproject/zephyr/dts'
+    user-files:
+     - '/home/piotr/zephyrproject/projector_screen_driver/boards/nucleo_l432kc.overlay'
+  kconfig:
+    files:
+     - '/home/piotr/zephyrproject/zephyr/boards/st/nucleo_l432kc/nucleo_l432kc_defconfig'
+     - '/home/piotr/zephyrproject/projector_screen_driver/prj.conf'
+    user-files:
+     - '/home/piotr/zephyrproject/projector_screen_driver/prj.conf'
+  toolchain:
+    name: 'zephyr'
+    path: '/home/piotr/zephyr-sdk-1.0.1'
+  zephyr:
+    version: '4.4.1'
+    zephyr-base: '/home/piotr/zephyrproject/zephyr'
+version: '0.1.0'
+west:
+  command: '/home/piotr/zephyrproject/.venv/bin/west build -p always -f -b nucleo_l432kc . -DTC_OVERLAY_FILE=boards/nucleo_l432kc.overlay'
+  topdir: '/home/piotr/zephyrproject'
+  version: '1.3.0'
