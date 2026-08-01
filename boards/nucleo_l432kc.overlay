@@ -2,12 +2,54 @@
 
     aliases {
 		ir-receiver = &input_vs1838b;
+		stepper-driver = &drv8825;
+		stepper-ctrl = &step_dir_motion_control;
 	};
 
 
     input_vs1838b: ir-receiver {
         compatible = "vishay,vs1838b";
         status = "okay";
-        data-gpios = <&gpioa 4 0>;
+        data-gpios = <&gpiob 4 GPIO_ACTIVE_LOW>;
+    };
+
+	drv8825: drv8825 {
+        compatible = "ti,drv84xx";
+        status = "okay";
+
+
+		en-gpios = <&gpiob 5 GPIO_ACTIVE_HIGH>;
+		sleep-gpios = <&gpioa 6 GPIO_ACTIVE_HIGH>; 
+        /* Omitted microstep resolution pins.
+        Setting up full step mode*/
+	};
+
+	step_dir_motion_control: step_dir_motion_control {
+		compatible = "zephyr,gpio-step-dir-stepper-ctrl";
+        status = "okay";
+
+		step-gpios = <&gpioa 5 GPIO_ACTIVE_HIGH>;
+        dir-gpios = <&gpioa 6 GPIO_ACTIVE_HIGH>;
+		invert-direction;
+        stepper-driver = <&drv8825>;
+	};
+
+};
+
+&gpiob {
+    en_hog: en_hog {
+        gpio-hog;
+        gpios = <5 GPIO_ACTIVE_HIGH>;
+        output-high;
+        line-name = "drv8825-en";
+    };
+};
+
+&gpioa {
+    sleep_hog: sleep_hog {
+        gpio-hog;
+        gpios = <11 GPIO_ACTIVE_HIGH>;
+        output-high;
+        line-name = "drv8825-sleep";
     };
 };
