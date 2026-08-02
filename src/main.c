@@ -45,10 +45,10 @@ static void stepper_callback(const struct device *dev, const enum stepper_ctrl_e
 	}
 }
 
-
 int main(void)
 {
 	printk("Hello World! %s\n", CONFIG_BOARD_TARGET);
+
 
   if (!device_is_ready(ir_receiver)) {
     printk("Device %s is not ready", ir_receiver->name);
@@ -85,14 +85,10 @@ int main(void)
 
     stepper_ctrl_run(stepper_ctrl, STEPPER_CTRL_DIRECTION_POSITIVE);
 
-	 for (;;) {
-        k_sleep(K_MSEC(1000));
-    }
-
   	return 0;
 }
 
-
+/*
 
 static void monitor_thread(void)
 {
@@ -105,5 +101,6 @@ static void monitor_thread(void)
 	}
 }
 
-K_THREAD_DEFINE(monitor_tid, 1024, monitor_thread, NULL, NULL, NULL, 5,
-		0, 0);
+K_THREAD_DEFINE(monitor_tid, 1024, monitor_thread, NULL, NULL, NULL, 5, 0, 0);
+*/
+    

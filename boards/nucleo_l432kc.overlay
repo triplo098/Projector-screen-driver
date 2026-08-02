@@ -7,16 +7,17 @@
 	};
 
 
+
+
     input_vs1838b: ir-receiver {
         compatible = "vishay,vs1838b";
         status = "okay";
-        data-gpios = <&gpiob 4 GPIO_ACTIVE_LOW>;
+        data-gpios = <&gpioa 12 (GPIO_ACTIVE_LOW)>;
     };
 
 	drv8825: drv8825 {
         compatible = "ti,drv84xx";
         status = "okay";
-
 
 		en-gpios = <&gpiob 5 GPIO_ACTIVE_HIGH>;
 		sleep-gpios = <&gpioa 6 GPIO_ACTIVE_HIGH>; 
