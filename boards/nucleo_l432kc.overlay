@@ -6,9 +6,6 @@
 		stepper-ctrl = &step_dir_motion_control;
 	};
 
-
-
-
     input_vs1838b: ir-receiver {
         compatible = "vishay,vs1838b";
         status = "okay";
@@ -20,7 +17,7 @@
         status = "okay";
 
 		en-gpios = <&gpiob 5 GPIO_ACTIVE_HIGH>;
-		sleep-gpios = <&gpioa 6 GPIO_ACTIVE_HIGH>; 
+		sleep-gpios = <&gpioa 11 GPIO_ACTIVE_LOW>;
         /* Omitted microstep resolution pins.
         Setting up full step mode*/
 	};
@@ -35,22 +32,4 @@
         stepper-driver = <&drv8825>;
 	};
 
-};
-
-&gpiob {
-    en_hog: en_hog {
-        gpio-hog;
-        gpios = <5 GPIO_ACTIVE_HIGH>;
-        output-high;
-        line-name = "drv8825-en";
-    };
-};
-
-&gpioa {
-    sleep_hog: sleep_hog {
-        gpio-hog;
-        gpios = <11 GPIO_ACTIVE_HIGH>;
-        output-high;
-        line-name = "drv8825-sleep";
-    };
 };

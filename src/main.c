@@ -16,12 +16,12 @@ static const struct device *stepper_ctrl = DEVICE_DT_GET(DT_ALIAS(stepper_ctrl))
 
 #define IR_ADDRESS 0x5583
 
-#define IR_DOWN_COMMAND 0x88
-#define IR_UP_COMMAND 0x89
-#define IR_STOP_COMMAND 0x082
+#define IR_UP_COMMAND 0x3F
+#define IR_DOWN_COMMAND 0x43
+#define IR_STOP_COMMAND 0x9E
 
-#define UP_TARGET_POSITION 0
-#define DOWN_TARGET_POSITION 50000
+#define UP_TARGET_POSITION -100000
+#define DOWN_TARGET_POSITION 100000
 
 /*
   STEPPER MOTOR
@@ -32,7 +32,8 @@ static void stepper_callback(const struct device *dev, const enum stepper_ctrl_e
     switch (event) {
     case STEPPER_CTRL_EVENT_STEPS_COMPLETED:
 	case STEPPER_CTRL_EVENT_STOPPED:
-    break;
+        stepper_disable(stepper_driver);
+        break;
 	default:
 		break;
 	}
@@ -58,14 +59,14 @@ static void ir_event(struct input_event *evt, void *user_data)
   bool is_moving;
   stepper_ctrl_is_moving(stepper_ctrl, &is_moving);
 
+  if(command == IR_DOWN_COMMAND || command == IR_UP_COMMAND) stepper_enable(stepper_driver);
+
   if (command == IR_DOWN_COMMAND)
   {
-    if(is_moving) stepper_ctrl_stop(stepper_ctrl);
     stepper_ctrl_move_to(stepper_ctrl, DOWN_TARGET_POSITION);
   }
   else if (command == IR_UP_COMMAND)
   {
-    if(is_moving) stepper_ctrl_stop(stepper_ctrl);
     stepper_ctrl_move_to(stepper_ctrl, UP_TARGET_POSITION);
   }
   else if (command == IR_STOP_COMMAND)
@@ -97,9 +98,7 @@ int main(void)
 
   stepper_ctrl_set_event_cb(stepper_ctrl, stepper_callback, NULL);
   stepper_ctrl_set_reference_position(stepper_ctrl, 0);
-  stepper_ctrl_set_microstep_interval(stepper_ctrl, 1000000);
-  stepper_enable(stepper_driver);
-  stepper_ctrl_run(stepper_ctrl, STEPPER_CTRL_DIRECTION_POSITIVE);
+  stepper_ctrl_set_microstep_interval(stepper_ctrl, 500000);
 
   return 0;
 }
