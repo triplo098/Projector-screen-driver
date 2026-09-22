@@ -1,5 +1,6 @@
 #include "zephyr/logging/log.h"
 #include "zephyr/sys/util.h"
+#include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <zephyr/kernel.h>
@@ -16,12 +17,16 @@ static const struct device *stepper_ctrl = DEVICE_DT_GET(DT_ALIAS(stepper_ctrl))
 
 #define IR_ADDRESS 0x5583
 
-#define IR_UP_COMMAND 0x3F
-#define IR_DOWN_COMMAND 0x43
-#define IR_STOP_COMMAND 0x9E
+#define UP_TARGET_POSITION 0
+#define DOWN_TARGET_POSITION 50000
 
-#define UP_TARGET_POSITION -100000
-#define DOWN_TARGET_POSITION 100000
+#define IR_UP_COMMAND_FULL 0x3F     // Driving until UP_TARGET_POSITION
+#define IR_DOWN_COMMAND_FULL 0x43   // Driving until DOWN_TARGET_POSITION
+#define IR_STOP_COMMAND_FULL 0x9E
+
+#define IR_UP_COMMAND 0x23
+#define IR_DOWN_COMMAND 0x60
+#define IR_STOP_COMMAND 0x8F
 
 /*
   STEPPER MOTOR
@@ -56,22 +61,32 @@ static void ir_event(struct input_event *evt, void *user_data)
       return;
   }
 
-  bool is_moving;
-  stepper_ctrl_is_moving(stepper_ctrl, &is_moving);
+  if(command == IR_DOWN_COMMAND_FULL ||
+      command == IR_UP_COMMAND_FULL ||
+      command == IR_DOWN_COMMAND ||
+      command == IR_UP_COMMAND)
+    stepper_enable(stepper_driver);
 
-  if(command == IR_DOWN_COMMAND || command == IR_UP_COMMAND) stepper_enable(stepper_driver);
-
-  if (command == IR_DOWN_COMMAND)
-  {
-    stepper_ctrl_move_to(stepper_ctrl, DOWN_TARGET_POSITION);
-  }
-  else if (command == IR_UP_COMMAND)
-  {
-    stepper_ctrl_move_to(stepper_ctrl, UP_TARGET_POSITION);
-  }
-  else if (command == IR_STOP_COMMAND)
-  {
-    stepper_ctrl_stop(stepper_ctrl);
+  switch (command) {
+      case IR_DOWN_COMMAND_FULL:
+          stepper_ctrl_move_to(stepper_ctrl, DOWN_TARGET_POSITION);
+          break;
+      case IR_UP_COMMAND_FULL:
+          stepper_ctrl_move_to(stepper_ctrl, UP_TARGET_POSITION);
+          break;
+      case IR_DOWN_COMMAND:
+          stepper_ctrl_run(stepper_ctrl, true);
+          break;
+      case IR_UP_COMMAND:
+          stepper_ctrl_run(stepper_ctrl, false);
+          break;
+      case IR_STOP_COMMAND_FULL:
+      case IR_STOP_COMMAND:
+          stepper_ctrl_stop(stepper_ctrl);
+          break;
+      default:
+          printk("Unknown IR command\n");
+          break;
   }
 }
 
@@ -98,7 +113,7 @@ int main(void)
 
   stepper_ctrl_set_event_cb(stepper_ctrl, stepper_callback, NULL);
   stepper_ctrl_set_reference_position(stepper_ctrl, 0);
-  stepper_ctrl_set_microstep_interval(stepper_ctrl, 500000);
+  stepper_ctrl_set_microstep_interval(stepper_ctrl, 450000);
 
   return 0;
 }

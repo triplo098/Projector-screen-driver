@@ -16,7 +16,6 @@
         compatible = "ti,drv84xx";
         status = "okay";
 
-		en-gpios = <&gpiob 5 GPIO_ACTIVE_HIGH>;
 		sleep-gpios = <&gpioa 11 GPIO_ACTIVE_LOW>;
         /* Omitted microstep resolution pins.
         Setting up full step mode*/
@@ -28,7 +27,6 @@
 
 		step-gpios = <&gpioa 5 GPIO_ACTIVE_HIGH>;
         dir-gpios = <&gpioa 6 GPIO_ACTIVE_HIGH>;
-		invert-direction;
         stepper-driver = <&drv8825>;
 	};
 
