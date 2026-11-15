@@ -1,0 +1,52 @@
+/ {
+    chosen {
+        zephyr,console = &cdc_acm_uart0;
+        zephyr,shell-uart = &cdc_acm_uart0;
+    };
+
+    aliases {
+		ir-receiver = &input_vs1838b;
+		stepper-driver = &drv8825;
+		stepper-ctrl = &step_dir_motion_control;
+	};
+
+    input_vs1838b: ir-receiver {
+        compatible = "vishay,vs1838b";
+        status = "okay";
+        data-gpios = <&pico_header 12 (GPIO_ACTIVE_LOW)>;
+    };
+
+	drv8825: drv8825 {
+        compatible = "ti,drv84xx";
+        status = "okay";
+
+		sleep-gpios = <&pico_header 2 GPIO_ACTIVE_LOW>;
+        /* Omitted microstep resolution pins.
+        Setting up full step mode*/
+	};
+
+	step_dir_motion_control: step_dir_motion_control {
+		compatible = "zephyr,gpio-step-dir-stepper-ctrl";
+        status = "okay";
+
+		step-gpios = <&pico_header 7 GPIO_ACTIVE_HIGH>;
+        dir-gpios = <&pico_header 6 GPIO_ACTIVE_HIGH>;
+        stepper-driver = <&drv8825>;
+	};
+
+};
+
+&gpio0 {
+    drv8825_reset_hog {
+        gpio-hog;
+        gpios = <3 GPIO_ACTIVE_HIGH>;
+        output-high;
+        line-name = "drv8825-reset";
+    };
+};
+
+&zephyr_udc0 {
+    cdc_acm_uart0: cdc_acm_uart0 {
+        compatible = "zephyr,cdc-acm-uart";
+    };
+};
