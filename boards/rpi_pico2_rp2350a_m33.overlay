@@ -30,7 +30,7 @@
         status = "okay";
 
 		step-gpios = <&pico_header 7 GPIO_ACTIVE_HIGH>;
-        dir-gpios = <&pico_header 6 GPIO_ACTIVE_HIGH>;
+        dir-gpios = <&pico_header 6 GPIO_ACTIVE_LOW>;
         stepper-driver = <&drv8825>;
 	};
 

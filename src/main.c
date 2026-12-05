@@ -113,7 +113,7 @@ int main(void)
 
   stepper_ctrl_set_event_cb(stepper_ctrl, stepper_callback, NULL);
   stepper_ctrl_set_reference_position(stepper_ctrl, 0);
-  stepper_ctrl_set_microstep_interval(stepper_ctrl, 450000);
+  stepper_ctrl_set_microstep_interval(stepper_ctrl, 750000);
 
   return 0;
 }
