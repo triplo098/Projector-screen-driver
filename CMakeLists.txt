@@ -1,8 +1,6 @@
 cmake_minimum_required(VERSION 3.20.0)
 
-set(BOARD nucleo_l432kc)
-
-find_package(Zephyr)
-project(projectir_screeon_driver)
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+project(projector_screen_driver)
 
 target_sources(app PRIVATE src/main.c)

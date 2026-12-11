@@ -1,0 +1,7 @@
+manifest:
+  projects:
+    - name: zephyr
+      url: https://github.com/triplo098/zephyr
+      revision: 67acd09ab91a8aef7ec7204aa7e35f3f1d683177
+      import:
+        name-allowlist: [cmsis_6, hal_stm32, hal_rpi_pico, picotool]
