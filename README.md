@@ -1,4 +1,4 @@
-# projector_screen_driver
+# Projector screen driver
 Driver for the projector screen. Background and build story: [blog post](https://triplo098.github.io/posts/projector-screen-driver/).
 
 # Create workspace (optional)
@@ -85,12 +85,12 @@ Defined in `boards/rpi_pico2_rp2350a_m33.overlay`.
 | Stepper SLEEP | GP2 | 4 | DRV8825 `SLEEP` |
 | Stepper RESET | GP3 | 5 | DRV8825 `RESET` |
 
+![Projector screen demo](docs/projector_screen_demo.gif)
+
+The demo shows the stepper motor based driver mounted on the screen frame (left side) with 3D-printed gear assembly attached. Pressing the remote's buttons rolls the screen down, rolls it up, or stops it. Video is sped up 4x.
+
 # Docs
 - https://www.st.com/resource/en/user_manual/um1956-stm32-nucleo32-boards-mb1180-stmicroelectronics.pdf
 - https://lastminuteengineers.com/drv8825-stepper-motor-driver-arduino-tutorial/
 - https://pip-assets.raspberrypi.com/categories/1088-raspberry-pi-pico-2-w/documents/RP-008305-DS-1-pico-2-w-pinout.pdf
 
-
-<video src="https://github.com/triplo098/triplo098.github.io/tree/main/content/posts/projector-screen-driver/projector_screen_demo.mp4" width="720" controls></video>   
-
-The demo shows the screen mounted on its frame with the stepper and 3D-printed gear assembly attached. Pressing the remote's buttons rolls the screen down, rolls it up, or stops it. The video is sped up 4x.
